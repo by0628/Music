@@ -1,0 +1,120 @@
+/*! mist-refine.css — 雾中来信 · 审美精修层 v1
+ *  放在最后一个 </style> 之后引入。删除此文件即完全回滚。
+ *  只重定义 token + 覆盖已验证的选择器，不改结构与播放逻辑。
+ */
+
+/* ---------- 1. 色彩：守住可读线的雾 ---------- */
+:root{
+  --ink:#333b41;        /* 8.76:1 */
+  --ink-dim:#4c565d;    /* 5.77:1  歌名/正文次级 */
+  --ink-faint:#59646b;  /* 4.66:1  歌手/时长 */
+  --ink-ghost:#748088;  /* 3.11:1  纯装饰：kicker/箭头 */
+  --accent:#5d6b74;     /* 4.22:1  进度条/指示器 */
+  --accent-d:#414c54;
+
+  --line:rgba(70,84,92,.18);
+  --card:rgba(255,255,255,.66);
+  --paper:rgba(255,255,255,.72);
+  --row-hover:rgba(255,255,255,.55);
+  --row-on:rgba(255,255,255,.80);
+  --track:rgba(70,84,92,.16);
+  --shadow:0 1px 2px rgba(60,72,78,.05), 0 12px 32px rgba(60,72,78,.08);
+
+  /* 节奏：慢进快出保留，但 UI 不拖 */
+  --t-micro:200ms; --t-enter:620ms; --t-exit:320ms;
+
+  /* 圆角音阶 */
+  --r-card:20px; --r-media:14px; --r-row:10px; --r-pill:999px;
+}
+:root[data-theme="dark"]{
+  --ink:#e2e8ea; --ink-dim:#b0bbc1; --ink-faint:#8d989f; --ink-ghost:#6f7b82;
+  --accent:#9fb0ba; --accent-d:#c3d0d6;
+  --line:rgba(200,215,220,.16);
+  --card:rgba(22,28,33,.62);
+  --paper:rgba(22,28,33,.72);
+  --row-hover:rgba(255,255,255,.07);
+  --row-on:rgba(255,255,255,.12);
+  --track:rgba(200,215,220,.16);
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 14px 36px rgba(0,0,0,.38);
+}
+
+/* ---------- 2. 全局手感 ---------- */
+html{-webkit-tap-highlight-color:transparent}
+::selection{background:color-mix(in srgb, var(--accent) 26%, transparent);color:var(--ink)}
+:where(a,button,input,summary,[tabindex]):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.grp-row:focus-visible,.grp-h:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.ml-num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+:root[data-theme="dark"] body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+
+/* ---------- 3. 排版：字距收敛 + 置中补偿 ---------- */
+main{padding:clamp(64px,9vh,116px) 24px 96px}
+.kicker{font-size:calc(11px*var(--fs,1));letter-spacing:.38em;text-indent:.38em;color:var(--ink-ghost);margin-bottom:20px}
+h1{font-size:calc(clamp(34px,7.6vw,52px)*var(--fs,1));letter-spacing:.18em;text-indent:.18em}
+.sub{margin-top:16px;font-size:calc(15px*var(--fs,1));letter-spacing:.10em;line-height:1.95;color:var(--ink-dim)}
+.rule{width:120px;margin:40px auto 12px}
+#status{padding:16px 2px;font-size:calc(12.5px*var(--fs,1));letter-spacing:.10em;text-indent:.10em;color:var(--ink-faint)}
+footer{padding-bottom:52px;font-size:calc(11.5px*var(--fs,1));letter-spacing:.18em;text-indent:.18em;color:var(--ink-faint)}
+
+/* ---------- 4. 播放器：玻璃只留这一处 ---------- */
+.aplayer{border-radius:var(--r-card)!important;backdrop-filter:blur(14px) saturate(1.2)!important;-webkit-backdrop-filter:blur(14px) saturate(1.2)!important}
+.aplayer .aplayer-pic{border-radius:var(--r-media)!important;box-shadow:0 10px 26px rgba(60,70,75,.22)!important}
+.aplayer .aplayer-info .aplayer-music .aplayer-title{font-size:calc(19px*var(--fs,1))!important;letter-spacing:.04em!important}
+.aplayer .aplayer-info .aplayer-music .aplayer-author{font-size:calc(12px*var(--fs,1))!important;letter-spacing:.06em!important}
+.aplayer .aplayer-info .aplayer-controller .aplayer-bar-wrap{padding:7px 0!important}
+.aplayer .aplayer-info .aplayer-controller .aplayer-bar-wrap .aplayer-bar{height:3px!important;background:var(--track)!important}
+.aplayer .aplayer-info .aplayer-controller .aplayer-bar-wrap .aplayer-bar .aplayer-loaded,
+.aplayer .aplayer-info .aplayer-controller .aplayer-bar-wrap .aplayer-bar .aplayer-played{height:3px!important}
+.aplayer .aplayer-info .aplayer-controller .aplayer-time{font-size:calc(11.5px*var(--fs,1))!important;font-variant-numeric:tabular-nums}
+.aplayer .aplayer-notice{background:var(--paper)!important;color:var(--ink-dim)!important;
+  border:1px solid var(--line);border-radius:var(--r-pill);padding:8px 16px;
+  font-size:calc(12px*var(--fs,1));letter-spacing:.06em;box-shadow:var(--shadow)}
+
+/* ---------- 5. 歌单：从玻璃改成纸 ---------- */
+#groups{background:var(--paper);backdrop-filter:none;-webkit-backdrop-filter:none;
+  border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow);
+  padding:4px 14px 12px;max-height:min(56vh,520px);
+  scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+#groups::-webkit-scrollbar{width:6px;height:6px}
+#groups::-webkit-scrollbar-track{background:transparent}
+#groups::-webkit-scrollbar-thumb{background:var(--line);border-radius:var(--r-pill)}
+#groups:hover::-webkit-scrollbar-thumb{background:var(--ink-ghost)}
+
+.grp-h{padding:14px 6px 8px}
+.grp-h .nm{font-size:calc(12.5px*var(--fs,1));letter-spacing:.08em;color:var(--ink-dim)}
+.grp-h .cnt{font-size:calc(11px*var(--fs,1));letter-spacing:.10em;font-variant-numeric:tabular-nums}
+.grp-h .chev{color:var(--ink-ghost)}
+
+.grp-row{min-height:40px;padding:8px 10px;gap:12px;border-radius:var(--r-row)}
+.grp-row .no{min-width:20px;font-size:calc(11px*var(--fs,1));font-variant-numeric:tabular-nums}
+.grp-row .tt{font-size:calc(13.5px*var(--fs,1));letter-spacing:.02em}
+.grp-row .dur{font-size:calc(11.5px*var(--fs,1));letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.grp-row.on{box-shadow:inset 2px 0 0 var(--accent)}
+.grp-row:active{transform:scale(.996)}
+
+.grp-tools{padding:10px 2px 11px}
+.grp-search{padding:7px 12px;background:var(--row-hover);border-color:var(--line)}
+.grp-search input{font-size:calc(14px*var(--fs,1))}
+.tool-btn{min-height:34px;padding:6px 14px;font-size:calc(12px*var(--fs,1));letter-spacing:.12em}
+.grp-none{font-size:calc(13px*var(--fs,1));letter-spacing:.18em;color:var(--ink-faint)}
+.grp-body{transition:grid-template-rows 420ms var(--ease-in), opacity 240ms var(--ease-out)}
+
+/* ---------- 6. 歌词工具 / 舞台按钮 ---------- */
+#lrcTools button{min-height:32px;font-size:calc(11.5px*var(--fs,1));letter-spacing:.06em}
+#lrcTools .lt-lab{font-size:calc(11px*var(--fs,1));letter-spacing:.18em;color:var(--ink-ghost)}
+#stageBtn{border-radius:var(--r-pill);letter-spacing:.24em;text-indent:.24em;font-size:calc(13px*var(--fs,1))}
+
+/* ---------- 7. 响应式 / 偏好 ---------- */
+@media (max-width:640px){
+  main{padding-left:18px;padding-right:18px}
+  .grp-search input{font-size:16px}          /* iOS 聚焦不缩放 */
+  #groups{max-height:min(60vh,460px)}
+  .aplayer .aplayer-pic{width:168px!important;height:168px!important}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+@media (prefers-contrast:more){
+  :root{--ink-faint:var(--ink-dim);--line:rgba(70,84,92,.34)}
+  :root[data-theme="dark"]{--ink-faint:var(--ink-dim);--line:rgba(200,215,220,.32)}
+}
