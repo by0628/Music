@@ -108,3 +108,49 @@ input[type=range]{accent-color:var(--brand)}
   :root[data-theme="dark"] .player-card,:root[data-theme="dark"] .collection-card{background:rgba(26,31,31,.82)}
   :root[data-theme="dark"] #dailyCard.daily-card{background:linear-gradient(110deg,#332626,#292b28)}
 }
+
+/* button shape correction: no stretched pills */
+.icon-button,
+.play-main,
+#stageClose,
+#shuffleCollection,
+#miniPlay,
+#miniNext{
+  border-radius:50%!important;
+  aspect-ratio:1/1;
+  flex:0 0 auto;
+}
+.icon-button{width:40px;height:40px;min-height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.play-main{width:58px;height:58px;min-height:58px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+#stageClose{width:40px;height:40px;padding:0}
+#shuffleCollection{width:42px;height:42px;padding:0}
+
+/* text actions stay readable, but are no longer oval */
+.primary-button,
+#startListening,
+#randomSong,
+#setBtn,
+.text-button,
+.tool-btn,
+.seg button,
+#stageSeg button,
+#stageBtn,
+#shareBtn,
+#dailyCard{
+  border-radius:7px!important;
+}
+.primary-button,
+#startListening,
+#randomSong{min-height:44px}
+#setBtn{min-height:38px;padding:8px 13px}
+#stageBtn,.text-button{padding:6px 10px}
+#dailyCard{border-radius:10px!important}
+
+@media (max-width:620px){
+  .icon-button{width:38px;height:38px;min-height:38px}
+  .play-main{width:54px;height:54px;min-height:54px}
+  #stageClose,#shuffleCollection{width:38px;height:38px}
+  .primary-button,#startListening,#randomSong{min-height:42px;padding:10px 14px}
+  #setBtn{min-height:36px;padding:7px 10px}
+  .transport{align-items:center}
+}
